@@ -236,7 +236,7 @@ footer{background:var(--surface-2);margin-top:120px;padding:56px 0 40px;border-t
   .about,.edu,.skills{grid-template-columns:1fr}
   .proj,.proj.feature{grid-template-columns:1fr}
   .proj:nth-child(even) .pmedia{order:0}
-  .pmedia{min-height:240px;aspect-ratio:16/10}
+  .pmedia{min-height:0;aspect-ratio:16/10}
   .pbody{padding:28px}
   .grid{grid-template-columns:repeat(2,1fr)}
   .caps{grid-template-columns:repeat(2,1fr)}
@@ -571,13 +571,13 @@ footer{background:var(--surface-2);margin-top:120px;padding:56px 0 40px;border-t
       </article>
 
       <article class="proj">
-        <div class="pmedia"><img src="img/porous-convection.png" alt="Natural convection in an inclined porous enclosure" loading="lazy"><span class="fig">Fig. P-09 · Feb–Aug 2021</span></div>
+        <div class="pmedia"><img src="img/porous-convection-computed.png" alt="Computed temperature field and streamlines in a porous enclosure tilted 40.5 degrees at Ra = 100" loading="lazy"><span class="fig">Fig. P-09 · Feb–Aug 2021 · Rebuilt 2026</span></div>
         <div class="pbody">
           <span class="kick">P-09 · Thermal simulation · Bangalore Institute of Technology</span>
           <h3>Thermal Analysis: Inclination Effects on Natural Convection in Porous Enclosures</h3>
-          <p>Performed ANSYS-based computational thermal analysis to study natural convection in inclined porous enclosures. Analyzed Nusselt number variation, velocity profiles, and temperature distribution across multiple inclination configurations.</p>
-          <div class="spec"><div><b>Stack</b>ANSYS · FEA / CFD · Thermal Analysis · Heat Transfer · Fluid Mechanics</div><div><b>Result</b>Nusselt number, velocity &amp; temperature trends across inclinations</div></div>
-          <a class="btn line" href="https://github.com/yashwanthgowdanm/Effect-of-Inclination-on-Natural-Convection-in-Porous-Enclosures" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+          <p>Performed ANSYS-based computational thermal analysis in 2021 to study how tilt affects Nusselt number, velocity profiles, and temperature distribution in porous enclosures. Rebuilt in 2026 as a separate open-source study, with a tested Python solver and a browser simulator that tilts the enclosure live. The image and results shown here are from the rebuild.</p>
+          <div class="spec"><div><b>Stack</b>2021: ANSYS · FEA / CFD<br>2026 rebuild: Python · NumPy · SciPy · JavaScript</div><div><b>Result (2026 rebuild)</b>Heat transfer peaks at 28–41° tilt for Ra = 50–1000, up to 23% above side heating</div></div>
+          <a class="btn line" href="https://github.com/yashwanthgowdanm/effect-of-inclination" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
         </div>
       </article>
 
