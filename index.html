@@ -1,54 +1,719 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yashwanth Gowda, robotics engineer: manipulation and perception</title>
-<meta name="description" content="Robotics engineer with an MS from Arizona State University. Vision-guided grasping on a Stretch 3 mobile manipulator, ROS 2 navigation and control.">
-<link rel="canonical" href="https://yashwanthgowdanm.github.io/portfolio/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://yashwanthgowdanm.github.io/portfolio/"><meta property="og:title" content="Yashwanth Gowda, robotics engineer: manipulation and perception"><meta property="og:description" content="Robotics engineer with an MS from Arizona State University. Vision-guided grasping on a Stretch 3 mobile manipulator, ROS 2 navigation and control."><meta property="og:image" content="https://yashwanthgowdanm.github.io/portfolio/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/site.css?v=2">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yashwanth Gowda — Robotics Engineer: Manipulation & Perception | ASU 2026</title>
+<meta name="description" content="Engineering portfolio of Yashwanth Gowda, robotics engineer (MS Robotics and Autonomous Systems, Arizona State University). Robot manipulation, perception, ROS 2 navigation, controls and mechanical design, deployed on real hardware. STEM OPT eligible; open to full-time roles in the US and India.">
+<meta property="og:title" content="Yashwanth Gowda — Robotics Engineer">
+<meta property="og:description" content="Manipulation and perception on real robots: Stretch 3, a 7-DOF dexterous hand, ROS 2 navigation, controls. MS Robotics, Arizona State University.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yashwanthgowdanm.github.io/portfolio/img/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f1f1f; --ink-2:#444746; --ink-3:#5f6368;
+  --bg:#ffffff; --surface:#f1f3f4; --surface-2:#f8f9fa; --line:#dadce0;
+  --banner:#e8f0fe; --link:#0b57d0; --ok:#188038;
+  --r-lg:32px; --r-md:24px; --r-sm:16px;
+  --font:"Google Sans Flex","Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:88px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand .mark{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:0}
+.links{display:flex;gap:30px;list-style:none}
+.links a{text-decoration:none;font-size:17px;font-weight:500;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.links a:hover,.links a.on{border-color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center}
+.menu-btn:hover{background:var(--surface)}
+.mobile{display:none;border-top:1px solid var(--line);padding:12px 32px 24px}
+.mobile a{display:block;padding:12px 0;font-size:20px;font-weight:500;text-decoration:none}
+.mobile.open{display:block}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s,transform .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#000}
+.btn.line{background:#fff}
+.btn.line:hover{background:var(--surface)}
+.btn.sm{height:40px;padding:0 18px;font-size:15px}
+
+/* banner */
+.banner{background:var(--banner);font-size:16px;font-weight:600}
+.banner-in{display:flex;align-items:center;justify-content:center;gap:16px;min-height:56px;padding:10px 72px;position:relative;text-align:center}
+.banner a{text-underline-offset:3px}
+.banner .x{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+.banner .x:hover{background:#fff}
+.banner.hide{display:none}
+
+/* hero */
+.hero{text-align:center;padding:88px 0 0}
+.hero h1{font-size:clamp(48px,7.6vw,96px);line-height:1.04;font-weight:600;letter-spacing:-.035em}
+.hero .tag{font-size:clamp(22px,2.6vw,32px);font-weight:500;letter-spacing:-.015em;margin-top:14px}
+.hero p.lead{max-width:860px;margin:24px auto 0;color:var(--ink-2);font-size:18px}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;margin-top:64px;text-align:left}
+.intro figure{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--surface);position:relative;min-height:460px}
+.intro figure img{position:absolute;inset:0}
+.intro figure img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.intro figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.intro-text{background:var(--surface);border-radius:var(--r-lg);padding:56px;display:flex;align-items:center}
+.intro-text p{font-size:clamp(21px,2vw,27px);line-height:1.45;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+
+/* sections */
+section{padding:120px 0 0}
+.head{text-align:center;max-width:860px;margin:0 auto 56px}
+.head h2{font-size:clamp(38px,5vw,64px);line-height:1.08;font-weight:600;letter-spacing:-.03em}
+.head p{color:var(--ink-2);margin-top:16px;font-size:18px}
+h3{font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:40px}
+.label{font-size:14px;font-weight:600;color:var(--ink-3)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:88px}
+.fact{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 24px;text-align:left}
+.fact b{display:block;font-size:19px;font-weight:600;margin-top:4px;line-height:1.35}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cap{background:var(--surface);border-radius:var(--r-md);padding:28px 24px 30px;display:flex;flex-direction:column;gap:8px;min-height:240px}
+.cap .ico{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:12px}
+.cap .ico svg{width:26px;height:26px}
+.cap h3{font-size:24px}
+.cap .sub{font-weight:600;font-size:15px}
+.cap p{color:var(--ink-2);font-size:15px;line-height:1.5}
+
+/* about */
+.about{display:grid;grid-template-columns:1.45fr 1fr;gap:20px}
+.about .story p{font-size:20px;line-height:1.6;color:var(--ink-2)}
+.about .story p+p{margin-top:20px}
+.about .story strong{color:var(--ink);font-weight:600}
+.side{display:flex;flex-direction:column;gap:20px}
+.side h3{font-size:22px;margin-bottom:16px}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.list li:first-child{border-top:0;padding-top:0}
+.list .yr{font-weight:600}
+.list small{display:block;color:var(--ink-3);font-size:14px}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.langs div{background:#fff;border-radius:var(--r-sm);padding:14px 16px}
+.langs b{display:block;font-size:17px}
+.langs span{font-size:14px;color:var(--ink-3)}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.edu .card{display:flex;flex-direction:column}
+.pill{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:#fff;font-size:14px;font-weight:600;align-self:flex-start}
+.edu h3{font-size:30px;margin:20px 0 8px}
+.edu .org{font-weight:600}
+.edu .meta{color:var(--ink-2);font-size:16px}
+.edu h4{font-size:15px;font-weight:600;color:var(--ink-3);margin:28px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:#fff;border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:500}
+.tags span.key{background:var(--ink);color:#fff}
+
+/* experience */
+.xp{display:flex;flex-direction:column;gap:20px}
+.job{display:grid;grid-template-columns:280px 1fr;gap:40px}
+.job .when{display:flex;flex-direction:column;gap:10px}
+.job .when .d{font-size:18px;font-weight:600}
+.job .badges{display:flex;flex-wrap:wrap;gap:6px}
+.job .badges span{background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.job .badges span.live{background:#e6f4ea;color:#0d652d}
+.job h3{font-size:28px}
+.job .org{font-weight:600;margin-top:6px;color:var(--ink-2)}
+.job .note{color:var(--ink-3);font-size:15px;margin-top:8px}
+.job ul{margin:18px 0 22px 20px;color:var(--ink-2)}
+.job li{margin:8px 0;padding-left:4px}
+.certs{margin-top:20px}
+.certs h3{font-size:28px;margin-bottom:20px}
+.cert{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.cert:first-of-type{border-top:0}
+.cert .d{font-weight:600}
+.cert b{font-size:18px;font-weight:600;display:block}
+.cert span{color:var(--ink-2);font-size:15.5px}
+
+/* projects */
+.projects{display:grid;grid-auto-rows:1fr;gap:20px}
+.proj{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border-radius:var(--r-lg);overflow:hidden;min-height:440px}
+.proj:nth-child(even) .pmedia{order:2}
+.pmedia{background:#e3e6e8;position:relative;min-height:300px}
+.pmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pmedia .fig{position:absolute;left:18px;top:18px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.pbody{padding:48px;display:flex;flex-direction:column;gap:14px}
+.pbody .kick{font-size:14.5px;font-weight:600;color:var(--ink-3)}
+.pbody h3{font-size:30px;line-height:1.18}
+.pbody p{color:var(--ink-2)}
+.spec{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 10px}
+.spec div{background:#fff;border-radius:var(--r-sm);padding:14px 18px;font-size:15px;line-height:1.5}
+.spec b{display:block;font-size:13px;color:var(--ink-3);font-weight:600;margin-bottom:2px}
+.pbody .btn{align-self:flex-start;margin-top:auto}
+.proj.feature{min-height:520px}
+.pmedia.whole{background:#fff}.pmedia.whole img{object-fit:contain;padding:60px 24px 24px}
+.pmedia.navy{background:linear-gradient(90deg,#242d3c,#23303f,#1c3660,#153f83,#1149a5,#0852c8,#0359e1) top/100% 50% no-repeat,linear-gradient(90deg,#27313c,#26303b,#27303b,#27303c,#1d3659,#193c77,#15459b) bottom/100% 51% no-repeat}.pmedia.navy img{object-fit:contain}
+
+/* builds */
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:-20px 0 56px}
+.filters button{height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);font-size:15.5px;font-weight:600;transition:all .2s}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.group{margin-bottom:64px}
+.group-h{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.group-h h3{font-size:30px}
+.group-h p{color:var(--ink-2);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.b{background:var(--surface);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column}
+.b .bm{aspect-ratio:16/10;background:#e3e6e8;position:relative}
+.b .bm img{width:100%;height:100%;object-fit:cover}
+.b .bm span{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
+.b .bb{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.b h4{font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.b p{color:var(--ink-2);font-size:15px;line-height:1.55}
+.b .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;border-bottom:1.5px solid var(--ink)}
+.b .go:hover{color:var(--link);border-color:var(--link)}
+.group[hidden]{display:none}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.skills .card h3{font-size:24px}
+.skills .card .label{margin:4px 0 20px;display:block}
+.skills .card:first-child{grid-column:1/-1}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:88px 64px;text-align:center}
+.contact h2{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:600;letter-spacing:-.035em}
+.contact p{color:#c4c7c5;max-width:720px;margin:20px auto 0;font-size:18px}
+.contact .status{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:28px}
+.contact .status span{border:1px solid #5f6368;border-radius:999px;padding:6px 16px;font-size:14.5px;font-weight:500}
+.contact .status span.dot{background:#6dd58c;border:0;padding:0;width:9px;height:9px;border-radius:50%}
+.reach{display:grid;grid-template-columns:1.35fr 1.25fr 1fr 1.15fr;gap:12px;margin-top:48px;text-align:left}
+.reach a{background:#2d2f31;border-radius:var(--r-md);padding:22px 24px;text-decoration:none;transition:background .2s}
+.reach a:hover{background:#3c4043}
+.reach b{display:block;font-size:14px;color:#c4c7c5;font-weight:600}
+.reach span{display:block;font-size:16px;font-weight:600;margin-top:4px;overflow-wrap:anywhere}
+
+/* footer */
+footer{background:var(--surface-2);margin-top:120px;padding:56px 0 40px;border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot h5{font-size:15px;font-weight:600;margin-bottom:12px}
+.foot a,.foot p{display:block;color:var(--ink-2);font-size:15px;text-decoration:none;padding:3px 0}
+.foot a:hover{color:var(--ink);text-decoration:underline}
+.foot .brand{display:flex;margin-bottom:12px;color:var(--ink);font-size:20px}
+.legal{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* responsive */
+@media (max-width:1100px){
+  .links{display:none}.menu-btn{display:inline-flex}
+  .caps{grid-template-columns:repeat(3,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .job{grid-template-columns:1fr;gap:16px}
+  .reach{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .nav-cta .btn{display:none}
+  .intro{grid-template-columns:1fr;margin-top:48px}
+  .intro figure{min-height:420px}
+  .intro-text{padding:32px}
+  .about,.edu,.skills{grid-template-columns:1fr}
+  .projects{grid-auto-rows:auto}
+  .proj,.proj.feature{grid-template-columns:1fr;min-height:0}
+  .proj:nth-child(even) .pmedia{order:0}
+  .pmedia{min-height:0;aspect-ratio:16/10}
+  .pbody{padding:28px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .caps{grid-template-columns:repeat(2,1fr)}
+  .card{padding:28px}
+  .contact{padding:56px 24px}
+  .foot{grid-template-columns:1fr 1fr}
+  section{padding-top:88px}
+  .banner-in{padding:10px 56px 10px 20px;font-size:14.5px}
+  .banner .x{right:12px}
+}
+@media (max-width:560px){
+  .grid,.caps,.facts,.reach{grid-template-columns:1fr}
+  .langs{grid-template-columns:1fr}
+  .intro figure{min-height:380px}
+  .intro-text p{font-size:20px}
+  .cert{grid-template-columns:1fr;gap:4px}
+  .hero{padding-top:56px}
+  .brand .full{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="name" href="./">Yashwanth Gowda</a><nav aria-label="Main"><a href="./#work">Work</a><a href="./#experience">Experience</a><a href="./#about">About</a><a href="work.html">Projects</a><a href="#contact">Contact</a></nav></div></header>
-<main id="main" tabindex="-1">
 
-<div class="wrap hero"><div><h1>I build robots that find things and pick them up</h1><p class="lead">I'm Yashwanth Gowda, a robotics engineer with an MS from Arizona State University. I write the perception and control that take a robot arm from a camera image to a grasp.</p><p>Open to full-time roles in the US and India. STEM OPT eligible.</p><div class="row"><a class="btn main" href="#work">See the work</a><a class="btn" href="Yashwanth_Gowda_CV.pdf">Open CV (PDF)</a></div></div>
-<figure><img class="shot" src="img/grasp-close.webp" alt="Wrist camera view: two gripper fingers close around a half-full water bottle on a lab desk" width="848" height="480" fetchpriority="high"><figcaption>What the Stretch 3 sees from its wrist as the fingers close on a bottle. No one is driving.</figcaption></figure></div>
+<a href="#about" class="sr">Skip to content</a>
 
-<section id="work"><div class="wrap"><div class="head"><h2>Selected work</h2><p>Three projects on real robots, then control and simulation.</p></div>
+<div class="banner" id="banner">
+  <div class="banner-in">
+    <span>Available for full-time roles. <a href="Yashwanth_Gowda_CV.pdf">Download CV</a></span>
+    <button class="x" aria-label="Dismiss banner" onclick="document.getElementById('banner').classList.add('hide')">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l12 12M13 1L1 13"/></svg>
+    </button>
+  </div>
+</div>
 
-<article class="job wide"><div class="strip three"><figure><img class="shot" src="img/grasp-find.webp" alt="Depth image with a box drawn around a distant bottle" width="640" height="362" loading=lazy><figcaption>1. Find. YOLO11 spots the bottle, and depth inside the box gives its distance.</figcaption></figure><figure><img class="shot" src="img/grasp-measure.webp" alt="Closer depth image with the bottle filling a larger box" width="640" height="362" loading=lazy><figcaption>2. Measure again. The base and lift center on it, move in, and take a second, finer reading.</figcaption></figure><figure><img class="shot" src="img/grasp-close.webp" alt="Gripper fingers around the bottle, seen from the wrist camera" width="848" height="480" loading=lazy><figcaption>3. Grasp. The arm extends by the measured distance, the gripper closes and the bottle is lifted.</figcaption></figure></div>
-<div class="text"><div><h3>Picking up a bottle on its own</h3><p class="meta">Stretch 3 mobile manipulator, NICE Lab at ASU, 2026</p><p><a href="https://github.com/yashwanthgowdanm/stretch3-autonomous-bottle-grasp">Code and write-up</a></p></div><div><p>The robot scans, centers, approaches and grasps without a person in the loop. Every run also records camera images, joint states and a language instruction at 10 Hz, in a format meant for training models such as OpenVLA.</p><p><b>Result:</b> 98 successful grasps in 100 attempts.</p><p><b>What's next:</b> the robot can't yet tell when a grasp has failed, so I plan to add a success check and label each run.</p><p class="meta">Python, YOLO11, RealSense D405, OpenCV, stretch_body</p></div></div></article>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="brand" aria-label="Yashwanth Gowda, home"><span class="mark">YG</span><span class="full">Yashwanth Gowda</span></a>
+    <nav aria-label="Primary">
+      <ul class="links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#builds">Builds</a></li>
+        <li><a href="#skills">Skills</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn dark sm">Get in touch <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile" id="menuBtn">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h16M3 11h16M3 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile">
+    <a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#builds">Builds</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+</header>
 
-<article class="job wide"><div class="strip two"><figure><img class="shot" src="img/hanger-find.webp" alt="Overhead view of a shirt on an orange hanger, with the hook outlined and a grasp point marked" width="640" height="480" loading=lazy><figcaption>Before: the script outlines the orange hook and picks a grasp point.</figcaption></figure><figure><img class="shot" src="img/hanger-placed.webp" alt="The shirt hanging from a metal rack bar, seen between the open gripper fingers" width="640" height="480" loading=lazy><figcaption>After: the same shirt on the rack, seen as the gripper backs away.</figcaption></figure></div>
-<div class="text"><div><h3>Hanging a shirt on a rack</h3><p class="meta">Stretch 3 mobile manipulator, NICE Lab at ASU, 2026</p><p><a href="https://github.com/yashwanthgowdanm/stretch3-hanger-pick-and-place">Code and write-up</a></p></div><div><p>The robot finds the hanger by color, turns that pixel into a 3D point using depth, and lines up its base, arm and lift. It then lowers in 3 mm steps and stops when the lift motor's current shows it has touched the table.</p><p><b>What's scripted:</b> the pickup is guided by vision, but the rack has to stand in a known place. Detecting the rack bar is the next step.</p><p class="meta">Python, OpenCV, RealSense D405, stretch_body</p></div></div></article>
+<main>
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="wrap">
+    <h1>Yashwanth Gowda</h1>
+    <p class="tag">Robotics Engineer — Perceive. Plan. Grasp. Deploy.</p>
+    <div class="ctas">
+      <a href="#projects" class="btn dark">View projects <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <a href="Yashwanth_Gowda_CV.pdf" class="btn line">Download CV <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v11M5 9l5 5 5-5M4 17h12"/></svg></a>
+    </div>
 
-<article class="job side"><img class="shot" src="img/warehouse.webp" alt="Gazebo warehouse with rows of shelves next to the map the robot built" width="1000" height="562" loading=lazy><div class="text"><h3>Patrolling a warehouse</h3><p class="meta">Real TurtleBot 4 in a simulated warehouse. Team of three, ASU, spring 2025</p><p>The physical robot drove while Gazebo supplied the warehouse around it. It maps the space, follows patrol points, plans around blocked paths and flags objects that shouldn't be there.</p><p><b>My part:</b> navigation and SLAM, and building the Gazebo warehouse.</p><p class="meta">ROS 2, Nav2, SLAM, Gazebo, Python</p><p><a href="https://www.youtube.com/watch?v=e1mFo_xL-tc">Watch the patrol</a> or <a href="https://asu-ras598-2025-s-team08.github.io/autonomous-warehouse-patrolling-robot/">read the report</a></p></div></article>
+    <div class="intro">
+      <figure><img src="img/profile.jpg" alt="Yashwanth Gowda"><figcaption>Fig. 01 — Y. Gowda · Tempe, AZ</figcaption></figure>
+      <div class="intro-text"><p>I build robots that find things and pick them up. My Stretch 3 bottle grasp worked in 98 of 100 attempts. I have also controlled a 7-DOF robotic hand and run ROS 2 navigation on a TurtleBot 4. MS in Robotics from Arizona State University, B.E. in Mechanical Engineering.</p></div>
+    </div>
 
-<article class="job side"><div class="vid"><video class="shot" id="bowl" src="media/robowl.mp4" poster="img/robowl-poster.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Simulated humanoid robot bowling a cricket ball"></video><button type="button" id="play">Play</button></div><div class="text"><h3>Teaching a humanoid to bowl</h3><p class="meta">Independent, 2026. Simulation only</p><p>A human-sized robot with five-finger hands bowls a cricket ball at the speed, line and length you ask for. A 1 kHz model predictive controller moves the arm within motor limits, and a learned policy picks how to release the ball.</p><p class="meta">MuJoCo, MPC, reinforcement learning, WebAssembly</p><p><a href="https://yashwanthgowdanm.github.io/robowl-rossim/">Bowl a ball in your browser</a> or <a href="https://github.com/yashwanthgowdanm/robowl-rossim">see the code</a></p></div></article>
+    <div class="facts">
+      <div class="fact"><span class="label">Discipline</span><b>Robotics &amp; Autonomy</b></div>
+      <div class="fact"><span class="label">Degree</span><b>MS RAS · ASU · May 2026</b></div>
+      <div class="fact"><span class="label">Core stack</span><b>Python · ROS 2 · OpenCV</b></div>
+      <div class="fact"><span class="label">Status</span><b><span class="dot"></span>Open to work</b></div>
+      <div class="fact"><span class="label">Controls / Sim</span><b>MATLAB · Simulink · Gazebo</b></div>
+      <div class="fact"><span class="label">Perception / ML</span><b>YOLO · PyTorch</b></div>
+      <div class="fact"><span class="label">Robots</span><b>Stretch 3 · Aero Hand · TurtleBot 4</b></div>
+      <div class="fact"><span class="label">Location</span><b>US · India</b></div>
+    </div>
+  </div>
+</div>
 
-<article class="job side"><img class="shot" src="img/papi.webp" alt="Block diagram: a feedforward path and a PI controller add up to drive the pump" width="1000" height="431" loading=lazy><div class="text"><h3>Steadying a solar water pump</h3><p class="meta">Team of four, ASU, fall 2025. Simulated in MATLAB</p><p>A model of the pump predicts most of the voltage it needs, and PI feedback corrects the rest, so clouds and pressure changes disturb the flow less.</p><p><b>Result:</b> rise time fell from 3.03 s to 1.20 s against a standard PI controller. The cost was 4.9% overshoot.</p><p><a href="https://github.com/yashwanthgowdanm/PAPIController">Code and report</a></p></div></article>
+<!-- CAPABILITIES -->
+<section aria-label="Capabilities" style="padding-top:20px">
+  <div class="wrap caps">
+    <div class="cap"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 21v-6l-3-3 4-4 3 3h4l3-3"/><path d="M18 8l2-2M18 8l2 2"/></svg></div><h3>Manipulation</h3><span class="sub">Grasp &amp; move</span><p>Grasping · Dexterous Hands · Joint-Space Control</p></div>
+    <div class="cap"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><h3>Systems</h3><span class="sub">Model &amp; control</span><p>Controls · Simulation · Sensor Fusion · MATLAB</p></div>
+    <div class="cap"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>Hardware</h3><span class="sub">Build &amp; test</span><p>Sensors · Microcontrollers · CAD · Prototyping</p></div>
+    <div class="cap"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Perception</h3><span class="sub">See &amp; understand</span><p>Computer Vision · YOLO · OpenCV · PyTorch</p></div>
+    <div class="cap"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div><h3>Mechanical</h3><span class="sub">Design &amp; prototype</span><p>Mechanism Design · CAD · ANSYS · DFM</p></div>
+  </div>
+</section>
 
-<article class="job side"><img class="shot" src="img/dogplay.webp" alt="A small two-wheeled robot rolling past a dog on a rug" width="1000" height="625" loading=lazy><div class="text"><h3>A robot a dog can chase</h3><p class="meta">Independent, 2026. Simulation, with firmware and CAD ready to build</p><p>The simulator runs the robot's actual ESP32 behavior code, compiled for the browser. Flip it, drop it or jam a wheel, and you see the safety response the real board would give.</p><p class="meta">C++, ESP32, WebAssembly, CAD</p><p><a href="https://yashwanthgowdanm.github.io/dogplay-chase-rossim/">Try to break it</a> or <a href="https://github.com/yashwanthgowdanm/dogplay-chase-rossim">see the code</a></p></div></article>
-<p style="margin-top:64px"><a class="btn" href="work.html">See all projects</a></p>
-</div></section>
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="head"><h2>About</h2></div>
+    <div class="about">
+      <div class="card story">
+        <p>I'm a robotics engineer with an MS in Robotics and Autonomous Systems from <strong>Arizona State University</strong> (May 2026, 4.0 in my final semester) and a <strong>B.E. in Mechanical Engineering</strong>. My focus is manipulation and perception on real hardware.</p>
+        <p>In Prof. Zhe Xu's <strong>Neuro-symbolic Intelligent Cyber-physical Systems (NICE) Lab</strong>, I built autonomous bottle grasping on a Stretch 3 mobile manipulator (98 of 100 attempts succeeded) and wrote control software for the <strong>TetherIA Aero Hand</strong>, a 7-DOF tendon-driven hand, cutting repeat trajectory errors by 25%. I also design mechanical and robotic subsystems for an automated product at an early-stage startup.</p>
+        <p>I like the part where software meets a real robot: the camera offset that is 1 cm out, or the lift that needs to know when it has touched the table. I'm looking for full-time roles in robotics software, perception, manipulation, integration and test, and automation, in the US or India.</p>
+      </div>
+      <div class="side">
+        <div class="card">
+          <h3>Community &amp; volunteering</h3>
+          <ul class="list">
+            <li><span class="yr">2025–26</span><span>Volunteer, International Students &amp; Scholars Center<small>Arizona State University</small></span></li>
+            <li><span class="yr">2024</span><span>Volunteer, Southwest Robotics Symposium (SWRS)<small>Ira A. Fulton Schools of Engineering, ASU</small></span></li>
+            <li><span class="yr">2021–22</span><span>Social Impact Volunteer<small>Cognition — Social Innovation &amp; Research Centre, Bengaluru</small></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <div class="langs">
+            <div><b>English</b><span>Professional</span></div>
+            <div><b>Kannada</b><span>Native</span></div>
+            <div><b>Hindi</b><span>Fluent</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="experience"><div class="wrap"><div class="head"><h2>Experience</h2></div><div class="roles">
-<article class="role"><p class="when">Feb 2026 to present</p><div><h3>Research Assistant, NICE Lab</h3><p class="meta">Arizona State University, with Prof. Zhe Xu</p><ul class="plain"><li>Built the two Stretch 3 projects above: autonomous bottle grasping (98 of 100 attempts), and vision-guided hanger pickup with scripted placement.</li><li>Wrote Python control for the TetherIA Aero Hand, a 7-DOF tendon-driven hand, and mounted it on the Stretch 3 so reach and finger grasps work together.</li><li>Tested joint-space trajectory planners for dice rolling, bottle grasping, card picking and teleoperation, cutting repeat trajectory errors by 25% over 20 runs.</li><li>Now building detection and pick-and-place for a TurtleBot with an OpenMANIPULATOR-X arm.</li></ul></div></article>
-<article class="role"><p class="when">Aug 2026 to present</p><div><h3>Technology Support Consultant, NoFak TolPods</h3><p class="meta">Part-time and remote. Early-stage travel startup, product under NDA</p><ul class="plain"><li>Design mechanisms and robotic subsystems for an automated product, from requirements and CAD to design reviews.</li><li>Specify the sensing, load measurement and control logic that run it.</li></ul></div></article>
-<article class="role"><p class="when">Before 2024</p><div><p><b>Governance, risk and compliance intern</b> at CyRAAC, Bengaluru, 2022 to 2023. Helped with ISO 27001 audits and phishing monitoring.</p><p><b>Office assistant</b>, part-time, at Sapthagiri Group, Bengaluru, 2019 to 2024, alongside my degree.</p></div></article></div></div></section>
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="head"><h2>Education</h2></div>
+    <div class="edu">
+      <div class="card">
+        <span class="pill">Graduate · Aug 2024 – May 2026</span>
+        <h3>M.S. Robotics &amp; Autonomous Systems</h3>
+        <div class="org">Arizona State University — Ira A. Fulton Schools of Engineering</div>
+        <div class="meta">Tempe, Arizona · GPA 3.47 / 4.0 (4.0 final semester)</div>
+        <h4>Core</h4>
+        <div class="tags"><span>Linear Algebra in Engineering</span><span>Modelling &amp; Control of Robots</span><span>Advanced System Modelling &amp; Dynamics</span><span>Multi-Robot Systems</span><span>Experimental &amp; Deployment of Robotic Systems</span></div>
+        <h4>Electives &amp; applied</h4>
+        <div class="tags"><span>Reinforcement Learning for Robotics</span><span>Perception in Robotics</span><span>Applied Machine Learning for Mechanical Engineers</span><span>Information Assurance and Security</span><span>Technology Innovation Lab</span></div>
+      </div>
+      <div class="card">
+        <span class="pill">Undergraduate · Sep 2018 – Jul 2023</span>
+        <h3>B.Eng. Mechanical Engineering</h3>
+        <div class="org">Bangalore Institute of Technology (VTU)</div>
+        <div class="meta">Bengaluru, India · First Class</div>
+        <h4>Core engineering</h4>
+        <div class="tags"><span>Finite Element Methods</span><span>Design of Machine Elements</span><span>CAD/CAM</span><span>Heat Transfer &amp; Fluid Mechanics</span><span>Mechanics of Materials</span><span>Thermodynamics</span></div>
+        <h4>Specialisations</h4>
+        <div class="tags"><span>Additive Manufacturing</span><span>Kinematics of Machines</span><span>Control Engineering</span><span>Turbo Machines</span><span>Non-Destructive Testing</span><span>Metal Casting and Welding</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="about"><div class="wrap"><div class="about"><img src="img/profile.webp" alt="Yashwanth Gowda in a green jacket in front of large leaves" width="560" height="560" loading="lazy"><div><h2>About</h2><p class="lead">I came to robotics from mechanical engineering, so I think about tolerances, contact and what a motor can really do as well as the code.</p><p>I like the part where software meets a real robot: the camera offset that is 1 cm out, or the lift that needs to know when it has touched the table.</p><p>I speak English, Kannada and Hindi. At ASU I volunteered with the International Students and Scholars Center and the Southwest Robotics Symposium.</p></div></div>
-<h2 style="margin:72px 0 24px">Skills and education</h2><dl><dt>Manipulation and perception</dt><dd>YOLO, OpenCV, PyTorch, RealSense depth cameras, joint-space control, contact detection, teleoperation</dd><dt>Navigation and control</dt><dd>ROS 2, Nav2, SLAM, sensor fusion, PID, model predictive control, MATLAB and Simulink, Gazebo, MuJoCo</dd><dt>Programming</dt><dd>Python, C and C++, JavaScript, Linux, Git</dd><dt>Mechanical design</dt><dd>SolidWorks, CATIA V5 (certified), ANSYS, Blender, design for manufacturing, Arduino and ESP32</dd><dt>MS, Robotics and Autonomous Systems</dt><dd>Arizona State University, 2024 to 2026. GPA 3.47, with 4.0 in the final semester. Courses in robot control, perception, multi-robot systems and reinforcement learning.</dd><dt>BE, Mechanical Engineering</dt><dd>Bangalore Institute of Technology, 2018 to 2023. First class.</dd></dl></div></section>
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Experience</h2></div>
+    <div class="xp">
+      <article class="card job">
+        <div class="when"><span class="d">Feb 2026 – Present</span><div class="badges"><span class="live">Active</span><span>REV D</span></div></div>
+        <div>
+          <h3>Research Assistant</h3>
+          <div class="org">NICE Lab (Neuro-symbolic Intelligent Cyber-physical Systems) — Prof. Zhe Xu · Arizona State University, Tempe, AZ</div>
+          <ul>
+            <li>Deployed a fully autonomous water-bottle pickup on a Hello Robot Stretch 3 mobile manipulator, using YOLO11 detection and wrist-camera depth to center the base and lift. It succeeded in 98 of 100 attempts.</li>
+            <li>Built data logging that records wrist-camera images, joint states and a language instruction at 10 Hz for every grasp, in a format meant for OpenVLA training.</li>
+            <li>Built an autonomous hanger pickup that uses color detection, depth and motor-current contact detection, then places the hanger on a garment rack with a scripted motion.</li>
+            <li>Developed Python control for the TetherIA Aero Hand, a 7-DOF tendon-driven robotic hand, over its Serial API, and integrated it with the Stretch 3 over USB for whole-body reach plus finger-level grasping.</li>
+            <li>Implemented and validated joint-space trajectory planners across 4 grasp configurations (rolling dice, bottle grasping, card picking, teleoperation), cutting repeat trajectory errors by 25% across 20 test runs.</li>
+            <li>Building autonomous object detection and pick-and-place for a TurtleBot with an OpenMANIPULATOR-X arm in a warehouse environment (ongoing).</li>
+          </ul>
+          <div class="tags"><span class="key">Python</span><span class="key">YOLO</span><span>OpenCV</span><span>OpenVLA data</span><span>Contact detection</span><span>Joint-Space Control</span><span>Stretch 3</span><span>TetherIA Aero Hand</span><span>Serial API</span><span>TurtleBot</span></div>
+        </div>
+      </article>
+
+      <article class="card job">
+        <div class="when"><span class="d">Aug 2026 – Present</span><div class="badges"><span class="live">Active</span><span>Remote</span><span>REV C</span></div></div>
+        <div>
+          <h3>Technology Support Consultant (Part-Time)</h3>
+          <div class="org">NoFak TolPods Inc. · Phoenix, AZ (Remote)</div>
+          <p class="note">Early-stage hospitality and travel-technology startup. Product details are under NDA.</p>
+          <ul>
+            <li>Design and prototype mechanical and robotic subsystems for an automated, customer-facing product, from concept through CAD, simulation and build planning.</li>
+            <li>Develop mechanisms for comfort, ergonomics and automated material handling, working from user and safety requirements through to design reviews.</li>
+            <li>Specify sensing, load measurement and control logic to automate routine product operations and reduce manual servicing.</li>
+            <li>Model components in 3D (CAD and Blender) to validate fit, range of motion and manufacturability before physical builds.</li>
+          </ul>
+          <div class="tags"><span class="key">Mechanism Design</span><span>Product Prototyping</span><span>DFM</span><span>Sensor Integration</span><span>Blender</span><span>Design Reviews</span></div>
+        </div>
+      </article>
+
+      <article class="card job">
+        <div class="when"><span class="d">Mar 2022 – Jan 2023</span><div class="badges"><span>Internship</span><span>REV B</span></div></div>
+        <div>
+          <h3>Governance, Risk &amp; Compliance Intern</h3>
+          <div class="org">CyRAAC Services Pvt. Ltd. · Bengaluru, India</div>
+          <ul>
+            <li>Supported ISO 27001-aligned governance, risk, and compliance activities across client environments, contributing to audit readiness, control tracking, and risk visibility.</li>
+            <li>Assisted information security audits by organizing evidence, reviewing controls, identifying gaps, and supporting practical risk mitigation recommendations.</li>
+            <li>Worked with Microsoft Defender 365, KDMARC, SAFEScore.ai, and Infosec IQ to support phishing monitoring, patch visibility, security awareness, and posture tracking.</li>
+            <li>Collaborated with technical and non-technical stakeholders to document findings, communicate risks, and support remediation follow-up.</li>
+          </ul>
+          <div class="tags"><span class="key">ISO 27001</span><span>NIST CSF</span><span>EU GDPR</span><span>Risk Assessment</span><span>Defender 365</span><span>Patch Management</span></div>
+        </div>
+      </article>
+
+      <article class="card job">
+        <div class="when"><span class="d">Jan 2019 – Jul 2024</span><div class="badges"><span>Part-time</span><span>REV A</span></div></div>
+        <div>
+          <h3>Office Assistant</h3>
+          <div class="org">Sapthagiri Group · Bengaluru, India</div>
+          <p class="note">Performed concurrently with full-time undergraduate study.</p>
+          <ul>
+            <li>Managed document workflows, meeting coordination, data entry, inventory tracking, and vendor communication while completing full-time academic coursework.</li>
+            <li>Supported day-to-day operational coordination across teams, improving record organization and procurement communication.</li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="card certs">
+        <h3>Certifications</h3>
+        <div class="cert"><span class="d">Sep 2021</span><div><b>CATIA V5 — Certificate of Competency</b><span>Govt. Tool Room and Training Centre (GT&amp;TC), Bengaluru · Reg. No. ST160118399 · 3D modelling, part design, assembly, drafting</span></div></div>
+        <div class="cert"><span class="d">Aug 2020</span><div><b>Java with OOP — Certificate of Internship</b><span>IC Solutions, Bengaluru · Object-oriented programming and practical application development</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Engineering Projects</h2><p>Ten projects in manipulation, navigation, control, machine learning and simulation.</p></div>
+    <div class="projects">
+
+      <article class="proj feature">
+        <div class="pmedia"><img src="img/stretch-bottle-grasp.jpg" alt="Stretch 3 wrist camera view with a water bottle between the gripper fingers" loading="lazy"><span class="fig">Fig. P-01 · 2026</span></div>
+        <div class="pbody">
+          <span class="kick">P-01 · Manipulation · ASU, NICE Lab, Prof. Zhe Xu</span>
+          <h3>Autonomous Bottle Grasping on Stretch 3</h3>
+          <p>The robot finds a bottle with YOLO11, measures its distance with a wrist depth camera, centers itself in two passes, then reaches, grasps and lifts with no one driving. Each run also records images, joint states and a language instruction at 10 Hz, in a format meant for training OpenVLA.</p>
+          <div class="spec"><div><b>Stack</b>Python · YOLO11 · RealSense D405 · OpenCV · stretch_body</div><div><b>Result</b>98 successful grasps in 100 attempts</div></div>
+          <a class="btn dark" href="https://github.com/yashwanthgowdanm/stretch3-autonomous-bottle-grasp" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj feature">
+        <div class="pmedia"><img src="img/stretch-hanger-detection.webp" alt="Wrist camera view with the detected hanger contour, bounding box and grasp point" loading="lazy"><span class="fig">Fig. P-02 · 2026</span></div>
+        <div class="pbody">
+          <span class="kick">P-02 · Manipulation · ASU, NICE Lab, Prof. Zhe Xu</span>
+          <h3>Hanger Pickup and Rack Placement on Stretch 3</h3>
+          <p>The robot finds an orange hanger by color, turns that pixel into a 3D point using depth, and lines up its base, arm and lift. It lowers slowly and stops when the lift motor current shows contact. Placing the hanger on the rack is a scripted motion, so the rack has to stand in a known spot.</p>
+          <div class="spec"><div><b>Stack</b>Python · OpenCV · RealSense D405 · stretch_body</div><div><b>Result</b>Vision-guided pickup with contact detection, then scripted placement</div></div>
+          <a class="btn dark" href="https://github.com/yashwanthgowdanm/stretch3-hanger-pick-and-place" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj feature">
+        <div class="pmedia"><img src="img/warehouse-patrol.jpg" alt="Autonomous warehouse patrolling robot in simulation" loading="lazy"><span class="fig">Fig. P-03 · Jan–May 2025</span></div>
+        <div class="pbody">
+          <span class="kick">P-03 · Autonomous navigation · ASU, team of three</span>
+          <h3>Autonomous Warehouse Patrolling Robot</h3>
+          <p>A real TurtleBot 4 drove while Gazebo supplied the warehouse around it. It maps the space, follows patrol points, plans around blocked paths and flags objects that should not be there. I worked on navigation and SLAM, and built the Gazebo warehouse.</p>
+          <div class="spec"><div><b>Stack</b>ROS 2 · Nav2 · SLAM · LiDAR · IMU · Depth camera · Gazebo · Python</div><div><b>Result</b>Real TurtleBot 4 patrolling a simulated warehouse · <a href="https://www.youtube.com/watch?v=e1mFo_xL-tc" target="_blank" rel="noopener">demo video</a></div></div>
+          <a class="btn dark" href="https://asu-ras598-2025-s-team08.github.io/autonomous-warehouse-patrolling-robot/" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj feature">
+        <div class="pmedia whole"><img src="img/papi-controller.jpg" alt="PAPI controller block diagram" loading="lazy"><span class="fig">Fig. P-04 · Aug–Dec 2025</span></div>
+        <div class="pbody">
+          <span class="kick">P-04 · Control systems · ASU, team of four</span>
+          <h3>PAPI Controller for Solar Irrigation</h3>
+          <p>A controller that keeps a solar-powered water pump steady when clouds pass or pressure changes. A model of the pump predicts most of the voltage it needs, and PI feedback corrects the rest.</p>
+          <div class="spec"><div><b>Stack</b>MATLAB · Inverse dynamics · Feedforward + PI control</div><div><b>Result</b>Rise time cut from 3.03 s to 1.20 s against a standard PI controller, with 4.9% overshoot</div></div>
+          <a class="btn dark" href="https://github.com/yashwanthgowdanm/PAPIController" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj feature">
+        <div class="pmedia whole"><img src="img/swarm-debris.webp" alt="Swarm agent trajectories plot" loading="lazy"><span class="fig">Fig. P-05 · Aug–Dec 2024</span></div>
+        <div class="pbody">
+          <span class="kick">P-05 · Multi-robot systems · ASU, team project</span>
+          <h3>Decentralized Swarm for Debris Detection</h3>
+          <p>A simulation of 10 to 15 robots that search an area for debris together. They split the area between them, avoid obstacles and merge their maps into one, with no central controller.</p>
+          <div class="spec"><div><b>Stack</b>MATLAB · SLAM · Map merging · Consensus control</div><div><b>Result</b>Full area coverage in simulation with 10 to 15 robots</div></div>
+          <a class="btn dark" href="https://github.com/chetanborse1999/multi-robot-debris-detection-mapping" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj feature">
+        <div class="pmedia"><img src="img/dsrl-diagram.svg" alt="Diagram: an RL agent picks latent noise for a frozen pi-zero policy, which acts in the LIBERO simulation and returns observations and reward" loading="lazy"><span class="fig">Fig. P-06 · Dec 2025</span></div>
+        <div class="pbody">
+          <span class="kick">P-06 · Robot learning · ASU, team project</span>
+          <h3>Steering a Robot Policy with Reinforcement Learning</h3>
+          <p>A course reproduction of DSRL, a CoRL 2025 paper by Wagenmaker et al., built on the authors' published code. Instead of retraining the π₀ robot policy, a learning agent chooses the noise that steers it. We trained it in the LIBERO simulator on ASU's SOL supercomputer.</p>
+          <div class="spec"><div><b>Stack</b>Python · JAX · π₀ (openpi) · LIBERO · Weights &amp; Biases</div><div><b>Result</b>Training pipeline run on SOL GPU nodes, about 7 hours per run</div></div>
+          <a class="btn dark" href="https://github.com/yashwanthgowdanm/eee_598_project_dsrl_team11" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj feature">
+        <div class="pmedia"><img src="img/hybridlstm.png" alt="Rocket launch" loading="lazy"><span class="fig">Fig. P-07 · Aug–Dec 2025</span></div>
+        <div class="pbody">
+          <span class="kick">P-07 · Machine learning · ASU, team of five</span>
+          <h3>ProphetLSTM-GAN: Rocket Engine Fault Detection</h3>
+          <p>An anomaly detector for rocket engine sensor data that learns from unlabeled recordings. It adds a slow-trend score to the fault score from an LSTM-GAN. That improved the ranking of faults, but recall is still about 4%, so it is a research result and not a working alarm.</p>
+          <div class="spec"><div><b>Stack</b>PyTorch · LSTM · GAN · Time-series analysis</div><div><b>Result</b>AUC raised from 0.659 to 0.697</div></div>
+          <a class="btn dark" href="https://github.com/yashwanthgowdanm/ProphetLSTM-GAN" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj feature">
+        <div class="pmedia"><img src="img/line-follower.jpg" alt="Line follower AGV prototype" loading="lazy"><span class="fig">Fig. P-08 · Aug 2021–Aug 2022</span></div>
+        <div class="pbody">
+          <span class="kick">P-08 · Embedded robotics · Bangalore Institute of Technology, team of four</span>
+          <h3>Line Follower AGV</h3>
+          <p>A small guided vehicle for moving material on a factory floor, designed and built by hand. Infrared sensors read the line and PID control steers the motors. We tested it at different speeds and loads.</p>
+          <div class="spec"><div><b>Stack</b>Arduino · C · PID control · IR sensors</div><div><b>Result</b>Physical vehicle built and tested</div></div>
+          <a class="btn dark" href="https://yashwanthgowdanm.github.io/line-follower-robot/" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj feature">
+        <div class="pmedia navy"><img src="img/phishlens.webp" alt="PhishLens" loading="lazy"><span class="fig">Fig. P-09 · Jan–May 2026</span></div>
+        <div class="pbody">
+          <span class="kick">P-09 · Security and machine learning · ASU, team project</span>
+          <h3>PhishLens: Phishing Link Detection</h3>
+          <p>A neural network that reads a web address one character at a time and decides whether it is malicious. We also tested it on deliberately disguised links and on three datasets it had never seen.</p>
+          <div class="spec"><div><b>Stack</b>PyTorch · 1D CNN · Adversarial testing · REST API · Python</div><div><b>Result</b>92.98% accuracy · ROC-AUC 0.9636, and 0.9929 on 3 unseen datasets</div></div>
+          <a class="btn dark" href="https://github.com/yashwanthgowdanm/PhishLens" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj feature">
+        <div class="pmedia"><img src="img/porous-convection-computed.png" alt="Computed temperature field and streamlines in a porous enclosure tilted 40.5 degrees at Ra = 100" loading="lazy"><span class="fig">Fig. P-10 · Feb–Aug 2021 · Rebuilt 2026</span></div>
+        <div class="pbody">
+          <span class="kick">P-10 · Thermal simulation · Bangalore Institute of Technology</span>
+          <h3>Heat Flow in a Tilted Porous Enclosure</h3>
+          <p>My 2021 ANSYS study of how tilting a porous box changes the way heat moves through it. In 2026 I rebuilt it as an open-source Python solver with a browser simulator that tilts the box live. The image and result shown here are from the rebuild.</p>
+          <div class="spec"><div><b>Stack</b>2021: ANSYS<br>2026: Python · NumPy · SciPy · JavaScript</div><div><b>Result (2026 rebuild)</b>Heat transfer peaks at 28–41° tilt for Ra = 50–1000, up to 23% above side heating</div></div>
+          <a class="btn dark" href="https://github.com/yashwanthgowdanm/effect-of-inclination" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- BUILDS -->
+<section id="builds">
+  <div class="wrap">
+    <div class="head"><h2>Independent Builds</h2></div>
+    <div class="filters" role="group" aria-label="Filter builds">
+      <button aria-pressed="true" data-f="all">All · 18</button>
+      <button aria-pressed="false" data-f="robotics">Robotics · 9</button>
+      <button aria-pressed="false" data-f="web">Web · 6</button>
+      <button aria-pressed="false" data-f="security">Security · 3</button>
+    </div>
+
+    <div class="group" data-g="robotics">
+      <div class="group-h"><h3>Robotics &amp; Simulations</h3><p>Robot simulators you can open and drive in your browser.</p></div>
+      <div class="grid">
+        <article class="b"><div class="bm"><img src="https://yashwanthgowdanm.github.io/hmpc-agri-rossim/media/preview.gif" alt="HMPC irrigation robot watering a maize field" loading="lazy"><span>B-01 · Control</span></div><div class="bb"><h4>HMPC Irrigation Robot</h4><p>A solar rover that plans watering a day ahead, then probes and waters a maize field bed by bed.</p><a class="go" href="https://yashwanthgowdanm.github.io/hmpc-agri-rossim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="https://yashwanthgowdanm.github.io/pitch-curator-rossim/media/poster.jpg" alt="Pitch Curator robot surveying a cricket pitch" loading="lazy"><span>B-02 · Perception</span></div><div class="bb"><h4>Pitch Curator</h4><p>Spots cracks and dents on a cricket pitch from their shadows, repairs them and checks the depth with a laser.</p><a class="go" href="https://yashwanthgowdanm.github.io/pitch-curator-rossim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/siren-signal.webp" alt="City junction with an ambulance approaching" loading="lazy"><span>B-03 · DSP</span></div><div class="bb"><h4>Siren Signal Robot</h4><p>Hears sirens with four microphones, works out which road they are on and gives that road a green light.</p><a class="go" href="https://yashwanthgowdanm.github.io/siren-signal-robot/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/Florabot.webp" alt="FloraBot robotic plant agent" loading="lazy"><span>B-04 · Bio-mimetic</span></div><div class="bb"><h4>FloraBot</h4><p>A plant pot on wheels that drives itself to sun, water and its charger.</p><a class="go" href="https://yashwanthgowdanm.github.io/florabot_sim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="https://yashwanthgowdanm.github.io/beachcrab-rossim/media/poster.jpg" alt="Beach Crab robot walking on a beach" loading="lazy"><span>B-05 · Legged robotics</span></div><div class="bb"><h4>Beach Crab</h4><p>A six-legged robot that walks sideways along a beach, finds litter, checks it for metal and sorts it into bins.</p><a class="go" href="https://yashwanthgowdanm.github.io/beachcrab-rossim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/robowl.jpg" alt="Robowl simulator with a humanoid robot bowling a cricket ball" loading="lazy"><span>B-16 · Humanoid + RL</span></div><div class="bb"><h4>Robowl</h4><p>A human-sized robot that bowls a cricket ball with a five-finger hand, using MuJoCo physics, predictive control and a learned release.</p><a class="go" href="https://yashwanthgowdanm.github.io/robowl-rossim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/dogplay-chase.jpg" alt="Dog-Play Chase Robot next to a dog on a living room rug" loading="lazy"><span>B-17 · Embedded</span></div><div class="bb"><h4>Dog-Play Chase Robot</h4><p>Plays chase with a dog, running its actual ESP32 code in the browser. Flip it or jam a wheel to see how it stays safe.</p><a class="go" href="https://yashwanthgowdanm.github.io/dogplay-chase-rossim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/cococrab.jpg" alt="Cococrab robot gripping a coconut palm trunk" loading="lazy"><span>B-18 · Climbing robot</span></div><div class="bb"><h4>Cococrab</h4><p>A crab-shaped robot that climbs coconut palms and picks the ripe ones. Change the palm or wind and watch the safety margins.</p><a class="go" href="https://yashwanthgowdanm.github.io/cococrab-rossim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/aerosign-porter.jpg" alt="AeroSign Porter robot waiting for its passenger in an airport" loading="lazy"><span>B-19 · Assistive robot</span></div><div class="bb"><h4>AeroSign Porter</h4><p>Carries bags and leads Deaf and hard-of-hearing travelers to their airport gate, waiting when they fall behind.</p><a class="go" href="https://yashwanthgowdanm.github.io/aerosign-porter/" target="_blank" rel="noopener">View project ↗</a></div></article>
+      </div>
+    </div>
+
+    <div class="group" data-g="web">
+      <div class="group-h"><h3>Web &amp; Software</h3><p>Web apps that run without a server, with scheduled GitHub jobs where they need fresh data.</p></div>
+      <div class="grid">
+        <article class="b"><div class="bm"><img src="img/instainsight.jpg" alt="InstaInsight analytics overview with sample data" loading="lazy"><span>B-15 · Web app</span></div><div class="bb"><h4>InstaInsight: Private Instagram Analytics</h4><p>Instagram analytics that run entirely in the browser: import your data export to see growth forecasts from three backtested models, best times to post, top content and who doesn't follow back. Nothing is uploaded or stored.</p><a class="go" href="https://yashwanthgowdanm.github.io/instainsight/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/lifeflow.png" alt="LifeFlow blood bank dashboard with requests and stock" loading="lazy"><span>B-09 · Web app</span></div><div class="bb"><h4>LifeFlow</h4><p>Blood donation demo with five connected roles. A hospital request reaches the blood bank, stock is set aside by compatibility rules, and drives and bookings refill it.</p><a class="go" href="https://yashwanthgowdanm.github.io/lifeflow-static-demo-webapp/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/kisanmitra.png" alt="Kisan Mitra" loading="lazy"><span>B-10 · Web app</span></div><div class="bb"><h4>Kisan Mitra</h4><p>Farmer web app in five Indian languages with live weather, farm calculators and a crop symptom guide. A scheduled GitHub job saves daily market prices.</p><a class="go" href="https://yashwanthgowdanm.github.io/kisan-mitra-demo-webapp/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/solosphere.png" alt="SoloSphere trip planner showing a day-by-day Kyoto plan" loading="lazy"><span>B-11 · Web app</span></div><div class="bb"><h4>SoloSphere</h4><p>Trip planner for people travelling alone: destinations with forecasts and sights, day-by-day plans, budget with currency conversion, and emergency numbers. Works offline.</p><a class="go" href="https://yashwanthgowdanm.github.io/solosphere-demo-webapp/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/grocify.png" alt="Grocify" loading="lazy"><span>B-12 · Web app</span></div><div class="bb"><h4>Grocify</h4><p>Grocery list that reads plain text, tracks the budget and plans dinners from what you have. Scan barcodes, share a list by link and use it offline.</p><a class="go" href="https://yashwanthgowdanm.github.io/grocify-static-demo-webapp/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/yt-growth.png" alt="Subscriber forecast chart with a likely range" loading="lazy"><span>B-13 · Utility</span></div><div class="bb"><h4>Subscriber Forecast</h4><p>Forecasts YouTube growth from past counts. Tests three models on the history, uses the most accurate and shows a likely range and milestone date.</p><a class="go" href="https://yashwanthgowdanm.github.io/yt-subs-growth/" target="_blank" rel="noopener">View project ↗</a></div></article>
+      </div>
+    </div>
+
+    <div class="group" data-g="security">
+      <div class="group-h"><h3>Cybersecurity &amp; AI</h3><p>Tools that find attacks in logs and network traffic, and run in your browser.</p></div>
+      <div class="grid">
+        <article class="b"><div class="bm"><img src="img/DeepDrift.png" alt="DeepDrift results: normal and attack events separated by drift score" loading="lazy"><span>B-06 · EDR / XAI</span></div><div class="bb"><h4>DeepDrift: Explainable Anomaly Detection</h4><p>An autoencoder trains in your browser on normal computer activity, flags what does not fit and shows which signal gave it away. Catches slow data theft that a simple rule misses.</p><a class="go" href="https://yashwanthgowdanm.github.io/DeepDrift-EDR/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/mini_soar.png" alt="Mini-SOAR incidents with events before and after the response" loading="lazy"><span>B-07 · SOAR</span></div><div class="bb"><h4>Mini-SOAR: Identity Threat Defense</h4><p>Catches password spraying, MFA fatigue and impossible travel in a sign-in log, and shows how much an automatic response would have stopped. Runs in the browser or as a Python tool.</p><a class="go" href="https://yashwanthgowdanm.github.io/Mini-SOAR/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/c2_analysis.png" alt="Beacon Finder table and timing chart of a suspected beacon" loading="lazy"><span>B-08 · Anomaly detection</span></div><div class="bb"><h4>Beacon Finder: C2 Traffic Detection</h4><p>Finds malware that calls home on a timer by scoring how machine-like each connection is. Opens CSV files and Zeek logs in the browser, with a matching Python tool.</p><a class="go" href="https://yashwanthgowdanm.github.io/c2c-emulator/" target="_blank" rel="noopener">View project ↗</a></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="padding-top:56px">
+  <div class="wrap">
+    <div class="head"><h2>Engineering Skills</h2><p>A robotics-first skill set: manipulation and perception, backed by controls, simulation, mechanical design and machine learning.</p></div>
+    <div class="skills">
+      <div class="card"><h3>Robotics, Autonomy &amp; Control</h3><span class="label">20 items</span><div class="tags"><span class="key">ROS 2</span><span>ROS</span><span class="key">SLAM</span><span>Autonomous Navigation</span><span class="key">Nav2</span><span>Multi-Sensor Fusion</span><span>LiDAR</span><span>IMU</span><span>Depth Camera</span><span>PID Control</span><span>Joint-Space Control</span><span class="key">Dexterous Manipulation</span><span class="key">Mobile Manipulation</span><span>Swarm Robotics</span><span>Teleoperation</span><span>Kalman Filtering</span><span>Gazebo</span><span>RViz</span><span>Stretch 3</span><span>Arduino</span></div></div>
+      <div class="card"><h3>Programming, Perception &amp; ML</h3><span class="label">13 items</span><div class="tags"><span class="key">Python</span><span>C / C++</span><span class="key">PyTorch</span><span>MATLAB / Simulink</span><span>Linux / Bash</span><span>Git / GitHub</span><span>Java (OOP)</span><span class="key">Computer Vision</span><span class="key">YOLO</span><span>OpenCV</span><span>Reinforcement Learning</span><span>Deep Learning</span><span>Anomaly Detection</span></div></div>
+      <div class="card"><h3>Simulation, CAD &amp; Mechanical Design</h3><span class="label">11 items</span><div class="tags"><span class="key">Mechanism Design</span><span>Design for Manufacturing</span><span>Product Prototyping</span><span>Blender</span><span>CATIA V5</span><span>SolidWorks</span><span>Solid Edge</span><span>ANSYS (FEA / CFD)</span><span>CAD / CAM</span><span>CNC</span><span>Additive Manufacturing</span></div></div>
+      <div class="card"><h3>Cybersecurity &amp; GRC (prior experience)</h3><span class="label">10 items</span><div class="tags"><span>ISO 27001</span><span>NIST CSF</span><span>EU GDPR</span><span>Risk Assessment</span><span>Security Auditing</span><span>Patch Management</span><span>Microsoft Defender 365</span><span>KDMARC</span><span>SAFEScore.ai</span><span>Infosec IQ</span></div></div>
+      <div class="card"><h3>Tools &amp; Professional</h3><span class="label">7 items</span><div class="tags"><span>LaTeX</span><span>Microsoft Office</span><span>Technical Documentation</span><span>Cross-functional Collaboration</span><span>Project Management</span><span>Client Communication</span><span>Requirements Engineering</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Let's build robots that work.</h2>
+      <p>I'm looking for full-time roles in robotics software, perception, manipulation, integration and test, and automation. STEM OPT eligible in the US, and an Indian citizen open to roles in India.</p>
+      <div class="status"><span><span class="dot"></span>Open to opportunities</span><span>Tempe, Arizona</span><span>STEM OPT eligible</span></div>
+      <div class="reach">
+        <a href="mailto:yashgangatkar@gmail.com"><b>Email</b><span>yashgangatkar@gmail.com ↗</span></a>
+        <a href="https://www.linkedin.com/in/nmyashwanthgowda" target="_blank" rel="noopener"><b>LinkedIn</b><span>in/nmyashwanthgowda ↗</span></a>
+        <a href="https://github.com/yashwanthgowdanm" target="_blank" rel="noopener"><b>GitHub</b><span>yashwanthgowdanm ↗</span></a>
+        <a href="Yashwanth_Gowda_CV.pdf"><b>CV</b><span>Yashwanth_Gowda_CV.pdf ↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-<section class="end" id="contact"><div class="wrap"><h2>Hiring for a robotics team?</h2><p>I'm looking for a full-time role in manipulation, perception, robot software, or integration and test, in the US or India. I'm STEM OPT eligible in the US and an Indian citizen.</p><a class="mail" href="mailto:yashgangatkar@gmail.com">yashgangatkar@gmail.com</a><div class="row"><a class="btn" href="Yashwanth_Gowda_CV.pdf">Open CV (PDF)</a><a class="btn" href="https://www.linkedin.com/in/nmyashwanthgowda">LinkedIn</a><a class="btn" href="https://github.com/yashwanthgowdanm">GitHub</a></div><p class="small">Yashwanth Gowda, Tempe, Arizona. Updated December 2026.</p></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#home" class="brand"><span class="mark">YG</span>Yashwanth Gowda</a>
+        <p>Yashwanth Gowda — Engineering Portfolio</p>
+        <p>Tempe, AZ</p>
+      </div>
+      <div><h5>Portfolio</h5><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a></div>
+      <div><h5>Work</h5><a href="#projects">Projects</a><a href="#builds">Builds</a><a href="#skills">Skills</a></div>
+      <div><h5>Connect</h5><a href="https://www.linkedin.com/in/nmyashwanthgowda" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/yashwanthgowdanm" target="_blank" rel="noopener">GitHub</a><a href="#contact">Contact</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Yashwanth Gowda</span><span>Drawn by Y. Gowda</span></div>
+  </div>
+</footer>
+
 <script>
-/* Old links from before the redesign */
-if(location.hash==="#builds")location.replace("work.html");if(location.hash==="#projects")location.replace("#work");
-(function(){var v=document.getElementById("bowl"),b=document.getElementById("play"),user=false;
-function label(){b.textContent=v.paused?"Play":"Pause"}v.onplay=v.onpause=label;
-b.onclick=function(){user=true;v.paused?v.play():v.pause()};
-if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)new IntersectionObserver(function(e){if(user)return;if(e[0].isIntersecting){var p=v.play();if(p)p.catch(function(){})}else v.pause()},{threshold:.5}).observe(v)})();
+(function(){
+  var btn=document.getElementById('menuBtn'),m=document.getElementById('mobile');
+  btn.addEventListener('click',function(){var o=m.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');btn.setAttribute('aria-expanded','false')})});
+
+  var fb=document.querySelectorAll('.filters button'),gs=document.querySelectorAll('.group');
+  fb.forEach(function(b){b.addEventListener('click',function(){
+    fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var f=b.dataset.f;gs.forEach(function(g){g.hidden=!(f==='all'||g.dataset.g===f)});
+  })});
+
+  var links=document.querySelectorAll('.links a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){io.observe(s)});
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>
