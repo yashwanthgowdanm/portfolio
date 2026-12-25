@@ -538,9 +538,20 @@ footer{background:var(--surface-2);margin-top:120px;padding:56px 0 40px;border-t
       </article>
 
       <article class="proj">
-        <div class="pmedia"><img src="img/hybridlstm.png" alt="Rocket launch" loading="lazy"><span class="fig">Fig. P-06 · Aug–Dec 2025</span></div>
+        <div class="pmedia"><img src="img/dsrl-diagram.svg" alt="Diagram: an RL agent picks latent noise for a frozen pi-zero policy, which acts in the LIBERO simulation and returns observations and reward" loading="lazy"><span class="fig">Fig. P-06 · Dec 2025</span></div>
         <div class="pbody">
-          <span class="kick">P-06 · ML for engineering · ASU — Applied ML for Mechanical Engineers</span>
+          <span class="kick">P-06 · Robot learning · Team project · ASU — EEE 598: Reinforcement Learning</span>
+          <h3>Reproducing DSRL: Steering a Robot Diffusion Policy with Reinforcement Learning</h3>
+          <p>Course reproduction of the CoRL 2025 paper by Wagenmaker et al., built on the authors' published JAX code. Instead of retraining the pre-trained π₀ robot policy, a reinforcement learning agent learns to choose the latent noise that steers it. Set up and trained in the LIBERO manipulation simulator on ASU's SOL supercomputer.</p>
+          <div class="spec"><div><b>Stack</b>Python · JAX · π₀ (openpi) · LIBERO · Weights &amp; Biases</div><div><b>Result</b>Training pipeline run on SOL GPU nodes, about 7 hours per run</div></div>
+          <a class="btn line" href="https://github.com/yashwanthgowdanm/eee_598_project_dsrl_team11" target="_blank" rel="noopener">View project <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="pmedia"><img src="img/hybridlstm.png" alt="Rocket launch" loading="lazy"><span class="fig">Fig. P-07 · Aug–Dec 2025</span></div>
+        <div class="pbody">
+          <span class="kick">P-07 · ML for engineering · ASU — Applied ML for Mechanical Engineers</span>
           <h3>ProphetLSTM-GAN: Unsupervised Fault Detection for Rocket Engines</h3>
           <p>Developed an unsupervised anomaly detection framework for rocket engine telemetry using a hybrid LSTM-GAN architecture. Combined reconstruction error and discriminator confidence to identify abnormal time-series behavior without requiring labeled fault data.</p>
           <div class="spec"><div><b>Stack</b>PyTorch · LSTM · GAN · Anomaly Detection · Time-Series</div><div><b>Result</b>+3.7% AUC · no labelled data required</div></div>
@@ -549,9 +560,9 @@ footer{background:var(--surface-2);margin-top:120px;padding:56px 0 40px;border-t
       </article>
 
       <article class="proj">
-        <div class="pmedia"><img src="img/line-follower.jpg" alt="Line follower AGV prototype" loading="lazy"><span class="fig">Fig. P-07 · Aug 2021–Aug 2022</span></div>
+        <div class="pmedia"><img src="img/line-follower.jpg" alt="Line follower AGV prototype" loading="lazy"><span class="fig">Fig. P-08 · Aug 2021–Aug 2022</span></div>
         <div class="pbody">
-          <span class="kick">P-07 · Embedded robotics · Bangalore Institute of Technology</span>
+          <span class="kick">P-08 · Embedded robotics · Bangalore Institute of Technology</span>
           <h3>Microcontroller-Based Line Follower AGV</h3>
           <p>Designed and physically built a small-scale automated guided vehicle for factory-floor material transport. Integrated IR sensor arrays with PID-based motor control and validated line-tracking behavior under variable speed and load conditions.</p>
           <div class="spec"><div><b>Stack</b>Arduino · C · PID Control · IR Sensors · Embedded Systems</div><div><b>Result</b>Physical model built and tested</div></div>
@@ -560,9 +571,9 @@ footer{background:var(--surface-2);margin-top:120px;padding:56px 0 40px;border-t
       </article>
 
       <article class="proj">
-        <div class="pmedia"><img src="img/phishlens.jpg" alt="PhishLens" loading="lazy"><span class="fig">Fig. P-08 · Jan–May 2026</span></div>
+        <div class="pmedia"><img src="img/phishlens.jpg" alt="PhishLens" loading="lazy"><span class="fig">Fig. P-09 · Jan–May 2026</span></div>
         <div class="pbody">
-          <span class="kick">P-08 · Cybersecurity + ML · ASU — CSE 543: Information Assurance &amp; Security</span>
+          <span class="kick">P-09 · Cybersecurity + ML · ASU — CSE 543: Information Assurance &amp; Security</span>
           <h3>PhishLens — Neural Phishing &amp; URL Threat Detection</h3>
           <p>Built a PyTorch character-level 1D CNN for malicious URL classification using raw URL embeddings, convolutional feature extraction, and adaptive max-pooling, connecting machine learning with cybersecurity by detecting phishing and malicious URL patterns.</p>
           <div class="spec"><div><b>Stack</b>PyTorch · 1D CNN · Adversarial ML · REST API · Python</div><div><b>Result</b>92.98% accuracy · ROC-AUC 0.9636 (0.9929 on 3 unseen datasets)</div></div>
@@ -571,9 +582,9 @@ footer{background:var(--surface-2);margin-top:120px;padding:56px 0 40px;border-t
       </article>
 
       <article class="proj">
-        <div class="pmedia"><img src="img/porous-convection-computed.png" alt="Computed temperature field and streamlines in a porous enclosure tilted 40.5 degrees at Ra = 100" loading="lazy"><span class="fig">Fig. P-09 · Feb–Aug 2021 · Rebuilt 2026</span></div>
+        <div class="pmedia"><img src="img/porous-convection-computed.png" alt="Computed temperature field and streamlines in a porous enclosure tilted 40.5 degrees at Ra = 100" loading="lazy"><span class="fig">Fig. P-10 · Feb–Aug 2021 · Rebuilt 2026</span></div>
         <div class="pbody">
-          <span class="kick">P-09 · Thermal simulation · Bangalore Institute of Technology</span>
+          <span class="kick">P-10 · Thermal simulation · Bangalore Institute of Technology</span>
           <h3>Thermal Analysis: Inclination Effects on Natural Convection in Porous Enclosures</h3>
           <p>Performed ANSYS-based computational thermal analysis in 2021 to study how tilt affects Nusselt number, velocity profiles, and temperature distribution in porous enclosures. Rebuilt in 2026 as a separate open-source study, with a tested Python solver and a browser simulator that tilts the enclosure live. The image and results shown here are from the rebuild.</p>
           <div class="spec"><div><b>Stack</b>2021: ANSYS · FEA / CFD<br>2026 rebuild: Python · NumPy · SciPy · JavaScript</div><div><b>Result (2026 rebuild)</b>Heat transfer peaks at 28–41° tilt for Ra = 50–1000, up to 23% above side heating</div></div>
@@ -590,8 +601,8 @@ footer{background:var(--surface-2);margin-top:120px;padding:56px 0 40px;border-t
   <div class="wrap">
     <div class="head"><h2>Independent Builds</h2></div>
     <div class="filters" role="group" aria-label="Filter builds">
-      <button aria-pressed="true" data-f="all">All · 15</button>
-      <button aria-pressed="false" data-f="robotics">Robotics · 5</button>
+      <button aria-pressed="true" data-f="all">All · 19</button>
+      <button aria-pressed="false" data-f="robotics">Robotics · 9</button>
       <button aria-pressed="false" data-f="web">Web · 7</button>
       <button aria-pressed="false" data-f="security">Security · 3</button>
     </div>
@@ -604,6 +615,10 @@ footer{background:var(--surface-2);margin-top:120px;padding:56px 0 40px;border-t
         <article class="b"><div class="bm"><img src="img/siren_detector_sim.png" alt="Siren detector simulation" loading="lazy"><span>B-03 · DSP</span></div><div class="bb"><h4>Autonomous Siren Detector</h4><p>Deterministic DSP system for traffic signal preemption. Detects sirens from 1000 ft with &lt;20 ms latency using STFT spectral analysis, operating entirely offline without AI.</p><a class="go" href="https://github.com/yashwanthgowdanm/sirendetector-sim" target="_blank" rel="noopener">View project ↗</a></div></article>
         <article class="b"><div class="bm"><img src="img/Florabot.png" alt="FloraBot robotic plant agent" loading="lazy"><span>B-04 · Bio-mimetic</span></div><div class="bb"><h4>FloraBot: Bio-Mimetic Agent</h4><p>Robotic plant agent simulation using Affective Computing. Features metabolic modeling, self-charging logic, and priority-based survival instincts.</p><a class="go" href="https://github.com/yashwanthgowdanm/florabot_sim" target="_blank" rel="noopener">View project ↗</a></div></article>
         <article class="b"><div class="bm"><img src="https://yashwanthgowdanm.github.io/beachcrab-rossim/media/poster.jpg" alt="Beach Crab robot walking on a beach" loading="lazy"><span>B-05 · Legged robotics</span></div><div class="bb"><h4>Beach Crab</h4><p>Browser simulator of a six-legged robot that walks sideways along a beach, finds litter, checks each piece for metal and drops it in the right bin.</p><a class="go" href="https://yashwanthgowdanm.github.io/beachcrab-rossim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/robowl.jpg" alt="Robowl simulator with a humanoid robot bowling a cricket ball" loading="lazy"><span>B-16 · Humanoid + RL</span></div><div class="bb"><h4>Robowl</h4><p>Browser simulator of a human-sized robot that bowls a cricket ball with a five-finger hand. Runs MuJoCo physics with model predictive control and learned deliveries; pick the ball, pitch and weather.</p><a class="go" href="https://yashwanthgowdanm.github.io/robowl-rossim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/dogplay-chase.jpg" alt="Dog-Play Chase Robot next to a dog on a living room rug" loading="lazy"><span>B-17 · Embedded</span></div><div class="bb"><h4>Dog-Play Chase Robot</h4><p>Browser simulator of a two-wheeled robot that plays chase with a dog, running its actual ESP32 behavior code in WebAssembly. Flip it, drop it or jam a wheel to see its safety responses.</p><a class="go" href="https://yashwanthgowdanm.github.io/dogplay-chase-rossim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/cococrab.jpg" alt="Cococrab robot gripping a coconut palm trunk" loading="lazy"><span>B-18 · Climbing robot</span></div><div class="bb"><h4>Cococrab</h4><p>Browser simulator of a crab-shaped robot that climbs coconut palms and picks the ripe ones. Change the palm, wind and motors and watch the safety margins respond.</p><a class="go" href="https://yashwanthgowdanm.github.io/cococrab-rossim/" target="_blank" rel="noopener">View project ↗</a></div></article>
+        <article class="b"><div class="bm"><img src="img/aerosign-porter.jpg" alt="AeroSign Porter robot waiting for its passenger in an airport" loading="lazy"><span>B-19 · Assistive robot</span></div><div class="bb"><h4>AeroSign Porter</h4><p>Browser simulator of an airport robot that carries bags and leads Deaf and hard-of-hearing travelers to their gate, slowing or stopping when they fall behind.</p><a class="go" href="https://yashwanthgowdanm.github.io/aerosign-porter/" target="_blank" rel="noopener">View project ↗</a></div></article>
       </div>
     </div>
 
